@@ -37,12 +37,12 @@ Built with Ruby on Rails, Hotwire and [RubyLLM](https://rubyllm.com).
 
 ```mermaid
 flowchart LR
-    A[Pick ingredients] --> B[See suggested recipes]
+    A[Add ingredients] --> B[See recipes based on ingredients]
     B --> C[Preview a recipe]
     C --> D[Cook step by step]
     D --> E[Finish]
-    E --> F[Recent recipes and favorites]
-    B -.-> G((Cooking Cat))
+    E --> F[Recent recipes and favourites]
+    B -.-> G((Cooking Cat is here to offer help, substitutions, and edits))
     C -.-> G
     D -.-> G
 ```
