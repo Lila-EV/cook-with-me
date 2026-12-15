@@ -1,4 +1,4 @@
-# 🍳 Cook With Me
+# Cook With Me
 
 **Delicious meals made with what you already have at home.** Pick your ingredients, get matching recipes, then cook step by step with **Cooking Cat** 🐱, a built-in AI assistant that helps when things don't go to plan.
 
@@ -99,19 +99,6 @@ erDiagram
 
 Cooking Cat's changes are stored on the user's own records (cooking session, chat, favorite or recent recipe), not on the shared recipe.
 
-## Main routes
-
-| Path | Purpose |
-|---|---|
-| `/` | Landing page, or the ingredient picker once logged in |
-| `/recipes/results` | Suggested recipes |
-| `/recipes/:id` | Recipe preview |
-| `/cook_sessions/:cook_session_id/instructions/:id` | A cooking step |
-| `/recipes/:id/finished` | Finished screen |
-| `/recipes` | Recent recipes |
-| `/favorites` | Favorites |
-| `/transcriptions` (POST) | Turn a voice recording into text |
-
 ## Project structure
 
 ```
@@ -134,16 +121,13 @@ docs/              design notes and plans
 - Move to a newer speech-to-text model.
 - Add password reset by email.
 
+## 🌍 [Visit the app here!](https://cook-with.me/)
+
 ## Contributors
 
-- [@ceronediana](https://github.com/ceronediana)
-- [@jessames](https://github.com/jessames)
-- [@Lila-EV](https://github.com/Lila-EV)
+[@ceronediana](https://github.com/ceronediana) • [@Lila-EV](https://github.com/Lila-EV) • [@jessames](https://github.com/jessames) 
 
 ---
 
 Started from the [Le Wagon Rails templates](https://github.com/lewagon/rails-templates).
 
----
-
-## 🌍 [Visit the app here!](https://cook-with.me/)
