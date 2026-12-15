@@ -56,27 +56,6 @@ flowchart LR
 - **Missing ingredients cost points.** Each costs half its weight. Pantry basics such as salt, water and oil cost nothing.
 - **Meals come first.** For breakfast, lunch, dinner or any meal, filling dishes rank above desserts and sides.
 
-### A message to Cooking Cat
-
-```mermaid
-sequenceDiagram
-    actor Cook
-    participant App as Rails
-    participant Job as AssistantReplyJob
-    participant LLM as OpenAI
-    Cook->>App: Send a message
-    App->>Job: Queue the reply
-    Job->>LLM: Instructions, recipe context, recent history
-    opt The recipe needs to change
-        LLM->>Job: InstructionUpdateTool
-        Job->>Job: Save the changes for this cook
-    end
-    LLM-->>Job: Reply, in pieces
-    Job-->>Cook: Stream it into the chat with Turbo
-```
-
-A conversation started on the suggestions page carries into the cooking session.
-
 ## Data model
 
 ```mermaid
@@ -166,6 +145,28 @@ erDiagram
 ```
 
 Cooking Cat's changes are stored on the user's own records (cooking session, chat, favorite or recent recipe), not on the shared recipe.
+
+### A message to Cooking Cat
+
+```mermaid
+sequenceDiagram
+    actor Cook
+    participant App as Rails
+    participant Job as AssistantReplyJob
+    participant LLM as OpenAI
+    Cook->>App: Send a message
+    App->>Job: Queue the reply
+    Job->>LLM: Instructions, recipe context, recent history
+    opt The recipe needs to change
+        LLM->>Job: InstructionUpdateTool
+        Job->>Job: Save the changes for this cook
+    end
+    LLM-->>Job: Reply, in pieces
+    Job-->>Cook: Stream it into the chat with Turbo
+```
+
+A conversation started on the suggestions page carries into the cooking session.
+
 
 ## Project structure
 
