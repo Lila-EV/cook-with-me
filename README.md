@@ -30,7 +30,6 @@ Built with Ruby on Rails, Hotwire and [RubyLLM](https://rubyllm.com).
 | Read aloud | The browser's speech synthesis |
 | Recipe data | [TheMealDB](https://www.themealdb.com) plus hand-written everyday recipes |
 | Authentication | Devise |
-| Markdown | Kramdown (GFM) |
 | Jobs, cache, cable | Solid Queue, Solid Cache, Solid Cable |
 
 ## How it works
