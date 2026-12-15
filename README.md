@@ -42,7 +42,7 @@ flowchart LR
     C --> D[Cook step by step]
     D --> E[Finish]
     E --> F[Recent recipes and favourites]
-    B -.-> G((Cooking Cat is here to offer help, substitutions, and edits))
+    B -.-> G((Cooking Cat))
     C -.-> G
     D -.-> G
 ```
@@ -81,20 +81,88 @@ A conversation started on the suggestions page carries into the cooking session.
 
 ```mermaid
 erDiagram
-    USER ||--o{ COOK_SESSION : cooks
-    USER ||--o{ FAVORITE : saves
-    USER ||--o{ COOKED_RECIPE : "has cooked"
-    USER ||--o{ SUGGESTION_CHAT : starts
-    RECIPE ||--o{ INSTRUCTION : "has steps"
-    RECIPE ||--o{ MEASUREMENT : needs
-    INGREDIENT ||--o{ MEASUREMENT : "used in"
-    INGREDIENT_FAMILY ||--o{ INGREDIENT : groups
-    RECIPE ||--o{ COOK_SESSION : "cooked in"
-    RECIPE ||--o{ FAVORITE : "saved as"
-    RECIPE ||--o{ COOKED_RECIPE : "recorded as"
-    SUGGESTION_CHAT ||--o{ MESSAGE : contains
-    SUGGESTION_CHAT ||--o{ COOK_SESSION : "leads to"
-    COOK_SESSION ||--o{ MESSAGE : contains
+    users {
+        INTEGER id PK
+        VARCHAR email
+        VARCHAR password
+    }
+
+    recipes {
+        INTEGER id PK
+        INTEGER name
+        INTEGER image_url
+        BOOLEAN cooked "Could have"
+        INTEGER external_id
+        VARCHAR source_category
+        VARCHAR dish_role
+        VARCHAR meal_types
+        BOOLEAN recommendation_eligible
+        BOOLEAN review_needed
+    }
+
+    ingredients {
+        INTEGER id PK
+        INTEGER name
+        INTEGER image_url
+        INTEGER ingredient_family_id FK
+        INTEGER equivalence_key
+        VARCHAR relationship_type
+        BOOLEAN review_needed
+        BOOLEAN is_pantry_staple
+    }
+
+    ingredient_families {
+        INTEGER id PK
+        VARCHAR name
+    }
+
+    measurements {
+        INTEGER id PK
+        INTEGER recipe_id FK
+        INTEGER ingredient_id FK
+        TEXT measure_unit
+        DECIMAL measure_value
+    }
+
+    cook_sessions {
+        INTEGER id PK
+        INTEGER user_id FK
+        INTEGER recipe_id FK
+    }
+
+    messages {
+        INTEGER id
+        INTEGER role
+        INTEGER cook_session_id FK
+        TEXT content
+        INTEGER instruction_id FK
+        TEXT proposed_change
+        DATE accepted_at
+    }
+
+    favorites {
+        INTEGER id PK
+        INTEGER recipe_id FK
+        INTEGER user_id FK
+    }
+
+    instructions {
+        INTEGER id PK
+        INTEGER instruction_number
+        TEXT instruction_content
+        INTEGER recipe_id FK
+    }
+
+    users ||--o{ cook_sessions : "has"
+    users ||--o{ favorites : "has"
+    recipes ||--o{ cook_sessions : "cooked in"
+    recipes ||--o{ favorites : "favorited in"
+    recipes ||--o{ measurements : "has"
+    recipes ||--o{ instructions : "has"
+    ingredients ||--o{ measurements : "used in"
+    ingredient_families ||--o{ ingredients : "groups"
+    cook_sessions ||--o{ messages : "has"
+    instructions ||--o{ messages : "referenced by"
 ```
 
 Cooking Cat's changes are stored on the user's own records (cooking session, chat, favorite or recent recipe), not on the shared recipe.
